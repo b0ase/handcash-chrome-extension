@@ -1,0 +1,25 @@
+{
+  "name": "handcash-chrome-extension",
+  "version": "1.0.0",
+  "description": "HandCash wallet extension for Chrome",
+  "private": true,
+  "scripts": {
+    "build": "npm run download-deps && npm run create-icons",
+    "download-deps": "curl -o qrcode.min.js https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js",
+    "create-icons": "node scripts/create-icons.js",
+    "package": "zip -r handcash-extension.zip manifest.json *.html *.css *.js icons/ -x '*.git*' 'node_modules/*' 'scripts/*'"
+  },
+  "keywords": [
+    "handcash",
+    "bitcoin",
+    "bsv",
+    "wallet",
+    "chrome-extension"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "canvas": "^2.11.2",
+    "sharp": "^0.33.0"
+  }
+}

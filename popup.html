@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="icons/icon-48.png" alt="HandCash" class="logo">
+      <h1>HandCash</h1>
+    </div>
+    
+    <div id="login-view" class="view">
+      <p class="description">Connect your HandCash wallet to start sending and receiving payments</p>
+      <button id="connect-btn" class="btn btn-primary">Connect Wallet</button>
+    </div>
+    
+    <div id="wallet-view" class="view hidden">
+      <div class="user-info">
+        <div class="handle" id="user-handle"></div>
+        <div class="balance" id="user-balance">Loading...</div>
+      </div>
+      
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="send">Send</button>
+        <button class="tab-btn" data-tab="receive">Receive</button>
+        <button class="tab-btn" data-tab="history">History</button>
+      </div>
+      
+      <div class="tab-content" id="send-tab">
+        <input type="text" id="recipient" placeholder="$handle or paymail" class="input">
+        <input type="number" id="amount" placeholder="Amount (USD)" step="0.01" class="input">
+        <input type="text" id="note" placeholder="Note (optional)" class="input">
+        <button id="send-btn" class="btn btn-primary">Send Payment</button>
+      </div>
+      
+      <div class="tab-content hidden" id="receive-tab">
+        <div class="qr-container">
+          <canvas id="qr-code"></canvas>
+        </div>
+        <div class="paymail" id="user-paymail"></div>
+        <button id="copy-paymail" class="btn btn-secondary">Copy Paymail</button>
+      </div>
+      
+      <div class="tab-content hidden" id="history-tab">
+        <div id="transactions-list" class="transactions">
+          <p class="loading">Loading transactions...</p>
+        </div>
+      </div>
+      
+      <button id="disconnect-btn" class="btn btn-danger">Disconnect</button>
+    </div>
+    
+    <div id="message" class="message hidden"></div>
+  </div>
+  
+  <script src="qrcode.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
